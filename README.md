@@ -1,55 +1,143 @@
-# harness-theme
+<p align="center">
+  <img src="docs/preview.svg" width="880" alt="Cat Notebook light and dark palettes: sage paper with black ink and an orange stabilo accent, then warm charcoal with cream ink">
+</p>
+<h1 align="center">harness-theme</h1>
+<p align="center">
+  <em>One notebook-paper recipe, compiled into a theme for every AI coding harness that can render it.</em>
+</p>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/raihan0x1/harness-theme/stargazers"><img src="https://img.shields.io/github/stars/raihan0x1/harness-theme?style=flat-square&color=111111&label=stars" alt="GitHub stars"></a>
+  <a href="https://github.com/raihan0x1/harness-theme/commits/main"><img src="https://img.shields.io/github/last-commit/raihan0x1/harness-theme?style=flat-square&color=111111&label=last%20commit" alt="Last commit"></a>
+</p>
+<p align="center">
+  <strong>1 Recipe &middot; 2 harnesses &middot; 15 DSH tokens &middot; 0 app files patched</strong><br>
+  <sub>Cat Notebook on DeepSeek Harness and Claude Desktop, from the same palette.</sub>
+</p>
 
-Themes for AI coding harnesses, compiled from one recipe per theme.
+---
 
-A theme is written once — a **Recipe** of semantic colours, identity, and motifs — and compiled into a **Package** for each harness that can render it. The first one is **Cat Notebook**: sage notebook paper, black ink, and an orange stabilo accent, shared with its Claude Desktop plugin in `plugins/claude/`.
+## Why harness-theme?
 
-## Status
+Most themes are one app, one fork, one dead branch when the app updates. Here a theme is a **Recipe** — semantic colours, identity, motifs — and the compiler maps it onto each harness's own token vocabulary:
 
-| Harness | Port | How it installs |
-| --- | --- | --- |
-| DeepSeek Harness | `dist/dsh/cat-notebook` | bundle, **Plugins → Add plugin** |
-| Antigravity | — | planned: experimental patcher |
-| Claude Code | `plugins/claude` | plugin, marketplace `raihan0x1/harness-theme` |
-| Codex | — | planned |
+- **Write it once.** A theme is one file of semantic roles (`surface0`–`surface3`, `ink*`, `accent`, `danger`, `success`, `warning`, `border*`), validated before it compiles: every role, both Variants, six-digit hex or the build stops.
+- **Native per harness, not a skin.** DeepSeek Harness gets `--dsw-alias-*` overrides through `ctx.theme.overrideTokens`, scoped to the plugin and disposed with it. Claude Desktop gets a plugin that calls `$.theme.set`. No patching, no CDP injection.
+- **Honest about limits.** DSH cannot set fonts, so the Recipe does not pretend to; Antigravity's desktop app has no theming surface, so it is a quarantined experimental patcher, not a port ([ADR-0002](docs/adr/0002-antigravity-experimental-patcher.md)).
+- **Notebook paper first.** Cat Notebook is sage paper, black ink, an orange stabilo accent, and four chibi cats — ported from the original Claude Desktop theme.
 
-## Install on DeepSeek Harness
+## Ports
+
+| Harness | Port | Installs as | From the Recipe |
+| :--- | :--- | :--- | :--- |
+| **DeepSeek Harness** | `dist/dsh/cat-notebook` | bundle — **Plugins → Add plugin** | yes |
+| **Claude Desktop / Claude Code** | [`plugins/claude`](plugins/claude) | plugin — marketplace `raihan0x1/harness-theme` | not yet, hand-written |
+| **Antigravity** | — | planned: experimental patcher | — |
+| **Codex** | — | planned | — |
+
+## Quick Start
+
+### DeepSeek Harness
 
 ```bash
 pnpm install
 pnpm build
 ```
 
-Then open **Plugins → Add plugin** and pick `dist/dsh/cat-notebook`. Start a new session to see it.
+Open **Plugins → Add plugin**, pick `dist/dsh/cat-notebook`, then start a new session. The bundle overrides the alias tokens it knows — backgrounds, borders, brand, labels, states — plus `--dsw-specific-sidebar-fill`, for both Variants.
 
-The generated bundle overrides the alias tokens it knows — backgrounds, borders, brand, labels, states — plus `--dsw-specific-sidebar-fill`, for both variants, through `ctx.theme.overrideTokens`, so it follows whichever variant the app is in and restores the defaults when the plugin is removed.
-
-### Install on Claude Desktop / Claude Code
+### Claude Desktop / Claude Code
 
 ```
 /plugin install cat-notebook --marketplace raihan0x1/harness-theme
 ```
 
-The plugin lives at `plugins/claude/` and calls `$.theme.set`; it paints the **Code** tab only. It is still hand-written rather than compiled from the recipe — that port comes later.
+The plugin lives at `plugins/claude/` and calls `$.theme.set`; it paints the **Code** tab only. It is still hand-written rather than compiled from the Recipe — that port comes later.
 
 ## How it works
 
-- `recipes/<id>.ts` — the Recipe: two palettes (light and dark) of the same semantic roles (`surface0`–`surface3`, `ink*`, `accent`, `danger`, `success`, `warning`, `border*`).
-- `src/compile.ts` — `compile(recipe, harness)` returns the Package: rendered files plus the token map it applied.
-- `src/harnesses/dsh.ts` — maps the palette onto DSH's alias tokens and emits a bundle: `package.json`, `index.js`, `client.js`, `cordis.patch.yml`.
-
-Adding a theme is one recipe file and one line in `recipes/index.ts`. Adding a harness is one mapper.
-
-## Commands
-
-```bash
-pnpm test        # node --test
-pnpm typecheck   # tsc --noEmit
-pnpm build       # writes dist/dsh/<theme>/
+```
+recipes/cat-notebook.ts  ──compile(recipe, 'dsh')──▶  dist/dsh/cat-notebook/
+        Recipe                                            Package
 ```
 
-## Docs
+| File | Job |
+| :--- | :--- |
+| [`src/recipe.ts`](src/recipe.ts) | The Recipe contract and its validator: every role, both Variants, hex only. |
+| [`src/compile.ts`](src/compile.ts) | `compile(recipe, harness)` — one seam, returns the Package plus the tokens it applied. |
+| [`src/harnesses/dsh.ts`](src/harnesses/dsh.ts) | Maps the palette onto 15 DSH tokens and emits `package.json`, `index.js`, `client.js`, `cordis.patch.yml`. |
+| [`recipes/`](recipes) | One file per Theme. Adding a theme is one recipe and one line in `recipes/index.ts`. |
 
-- [GLOSSARY.md](GLOSSARY.md) — Harness, Theme, Recipe, Series, Port, Package, Variant.
-- [ADR-0001](docs/adr/0001-one-recipe-per-theme.md) — one recipe per theme, compiled per harness.
-- [ADR-0002](docs/adr/0002-antigravity-experimental-patcher.md) — Antigravity stays a quarantined patcher.
+---
+
+## Reference
+
+<details>
+<summary><strong>DSH token map</strong> — 15 tokens, both Variants, from one palette</summary>
+
+| DSH token | Recipe role |
+| :--- | :--- |
+| `--dsw-alias-bg-base` | `surface0` |
+| `--dsw-alias-bg-layer-1` | `surface1` |
+| `--dsw-alias-bg-layer-2` | `surface2` |
+| `--dsw-alias-bg-overlay` | `surface3` |
+| `--dsw-alias-border-l1` | `border` |
+| `--dsw-alias-border-l2` | `borderStrong` |
+| `--dsw-alias-brand-primary` | `accent` |
+| `--dsw-alias-label-primary` | `ink` |
+| `--dsw-alias-label-secondary` | `inkSecondary` |
+| `--dsw-alias-label-tertiary` | `inkMuted` |
+| `--dsw-alias-state-error-primary` | `danger` |
+| `--dsw-alias-state-idle-primary` | `inkMuted` |
+| `--dsw-alias-state-success-primary` | `success` |
+| `--dsw-alias-state-warn-primary` | `warning` |
+| `--dsw-specific-sidebar-fill` | `surface1` |
+
+`--dsw-alias-label-tertiary` is the token DSH actually reaches for muted text; mapping `inkMuted` anywhere else leaves secondary labels in the default bluish palette.
+
+</details>
+
+<details>
+<summary><strong>Commands</strong> — build, test, typecheck</summary>
+
+```bash
+pnpm install      # node >= 22.18, TypeScript runs directly through node
+pnpm test         # node --test tests/*.test.ts
+pnpm typecheck    # tsc --noEmit
+pnpm build        # writes dist/dsh/<theme>/
+```
+
+</details>
+
+<details>
+<summary><strong>Design decisions</strong> — the vocabulary and the two boundaries</summary>
+
+- [`GLOSSARY.md`](GLOSSARY.md) — **Harness**, **Theme**, **Recipe**, **Series**, **Port**, **Package**, **Variant**.
+- [`docs/adr/0001-one-recipe-per-theme.md`](docs/adr/0001-one-recipe-per-theme.md) — one recipe per theme, compiled per harness.
+- [`docs/adr/0002-antigravity-experimental-patcher.md`](docs/adr/0002-antigravity-experimental-patcher.md) — Antigravity stays a quarantined patcher, never a normal port.
+
+</details>
+
+<details>
+<summary><strong>Roadmap</strong> — what is deliberately not here yet</summary>
+
+- `locale/en.json` and a detail document so the DSH plugin lists with a real title and description instead of the package name.
+- Compile the Claude plugin from the Recipe instead of keeping it hand-written.
+- The Antigravity patcher: compile CSS and motif, patch with a verified backup, refuse when the asar integrity fuse is on.
+- Codex: a `codex-theme-v1` import string from the same palette.
+
+</details>
+
+---
+
+## License
+
+[MIT](LICENSE) — Built by [Raihan Hidayatullah Djunaedi](https://github.com/raihan0x1).
+
+<a href="https://www.star-history.com/#raihan0x1/harness-theme&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=raihan0x1/harness-theme&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=raihan0x1/harness-theme&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=raihan0x1/harness-theme&type=Date" />
+  </picture>
+</a>
