@@ -50,7 +50,7 @@ test('the DSH client stacks the token override and hands back a disposer', () =>
   assert.equal(seen.length, 1);
   assert.equal(seen[0]!.source, 'harness-theme-cat-notebook');
   assert.equal(Object.keys(seen[0]!.tokens).length, 27);
-  assert.deepEqual(seen[0]!.tokens['--dsw-alias-label-tertiary'], { light: '#63635a', dark: '#9c978a' });
+  assert.deepEqual(seen[0]!.tokens['--dsw-alias-label-tertiary'], { light: '#55554b', dark: '#aaa392' });
 
   assert.equal(typeof cleanup, 'function');
   cleanup!();
