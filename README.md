@@ -2,13 +2,13 @@
 
 Themes for AI coding harnesses, compiled from one recipe per theme.
 
-A theme is written once — a **Resep** of semantic colours, identity, and motifs — and compiled into a **Paket** for each harness that can render it. The first one is **Buku Kucing**: sage notebook paper, black ink, and an orange stabilo accent, ported from the Claude Desktop theme of the same name.
+A theme is written once — a **Resep** of semantic colours, identity, and motifs — and compiled into a **Paket** for each harness that can render it. The first one is **Cat Notebook**: sage notebook paper, black ink, and an orange stabilo accent, ported from the Indonesian "Buku Kucing" Claude Desktop theme.
 
 ## Status
 
 | Harness | Port | How it installs |
 | --- | --- | --- |
-| DeepSeek Harness | `dist/dsh/buku-kucing` | bundle, **Plugins → Add plugin** |
+| DeepSeek Harness | `dist/dsh/cat-notebook` | bundle, **Plugins → Add plugin** |
 | Antigravity | — | planned: experimental patcher |
 | Claude Code | — | planned |
 | Codex | — | planned |
@@ -20,7 +20,7 @@ pnpm install
 pnpm build
 ```
 
-Then open **Plugins → Add plugin** and pick `dist/dsh/buku-kucing`. Start a new session to see it.
+Then open **Plugins → Add plugin** and pick `dist/dsh/cat-notebook`. Start a new session to see it.
 
 The generated bundle overrides 14 `--dsw-alias-*` tokens for both light and dark palettes through `ctx.theme.overrideTokens`, so it follows whichever scheme the app is in and restores the defaults when the plugin is removed.
 

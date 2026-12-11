@@ -7,7 +7,7 @@ import type { Recipe } from '../src/recipe.ts';
 const fixture: Recipe = {
   id: 'demo',
   name: 'Demo',
-  series: 'buku',
+  series: 'notebook',
   animal: 'cat',
   variants: {
     light: {

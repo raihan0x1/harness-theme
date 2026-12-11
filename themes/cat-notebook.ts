@@ -1,14 +1,14 @@
 import type { Recipe } from '../src/recipe.ts';
 
 /**
- * Buku Kucing: sage notebook paper and black ink by day, lamp-lit charcoal by night.
- * Colours carry over from the original Claude Desktop theme; borders are the
+ * Cat Notebook: sage notebook paper and black ink by day, lamp-lit charcoal by night.
+ * Ported from the Indonesian "Buku Kucing" Claude Desktop theme; borders are the
  * ink-at-10%/20% ring flattened onto each paper, since DSH takes solid values.
  */
-export const bukuKucing: Recipe = {
-  id: 'buku-kucing',
-  name: 'Buku Kucing',
-  series: 'buku',
+export const catNotebook: Recipe = {
+  id: 'cat-notebook',
+  name: 'Cat Notebook',
+  series: 'notebook',
   animal: 'cat',
   motifs: ['paper', 'stabilo', 'cat'],
   variants: {

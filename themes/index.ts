@@ -1,5 +1,5 @@
 import type { Recipe } from '../src/recipe.ts';
-import { bukuKucing } from './buku-kucing.ts';
+import { catNotebook } from './cat-notebook.ts';
 
 /** Every Tema this repo ships. */
-export const themes: Recipe[] = [bukuKucing];
+export const themes: Recipe[] = [catNotebook];
