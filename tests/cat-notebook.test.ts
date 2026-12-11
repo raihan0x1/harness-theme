@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { compile } from '../src/compile.ts';
-import { catNotebook } from '../themes/cat-notebook.ts';
+import { catNotebook } from '../recipes/cat-notebook.ts';
 
 test('Cat Notebook keeps its notebook palette on DSH', () => {
   const pkg = compile(catNotebook, 'dsh');

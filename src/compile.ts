@@ -1,7 +1,7 @@
 import { assertRecipe, type Recipe } from './recipe.ts';
 import { compileDsh } from './harnesses/dsh.ts';
 
-/** Harnesses this compiler can emit a Paket for. */
+/** Harnesses this compiler can emit a Package for. */
 export type HarnessId = 'dsh';
 
 export interface CompiledFile {
@@ -9,14 +9,20 @@ export interface CompiledFile {
   contents: string;
 }
 
-/** One Port, ready to install: its rendered files plus the tokens it applied. */
+/** One value per Variant. */
+export interface VariantValues {
+  light: string;
+  dark: string;
+}
+
+/** One Package, ready to install: the files for one Harness plus the tokens they apply. */
 export interface CompiledPackage {
   harness: HarnessId;
-  tokens: Record<string, { light: string; dark: string }>;
+  tokens: Record<string, VariantValues>;
   files: CompiledFile[];
 }
 
-/** Compile one Resep into one Port. */
+/** Compile one Recipe into one Package for one Harness. */
 export function compile(recipe: Recipe, harness: HarnessId): CompiledPackage {
   assertRecipe(recipe);
   if (harness === 'dsh') return compileDsh(recipe);

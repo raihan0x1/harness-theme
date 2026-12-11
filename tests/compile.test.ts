@@ -60,3 +60,9 @@ test('refuses a recipe with a missing palette value', () => {
   delete (broken.variants.light as Partial<typeof fixture.variants.light>).accent;
   assert.throws(() => compile(broken, 'dsh'), /accent/);
 });
+
+test('refuses a palette value that is not hex', () => {
+  const broken = structuredClone(fixture) as Recipe;
+  broken.variants.light.accent = 'orange';
+  assert.throws(() => compile(broken, 'dsh'), /variants\.light\.accent/);
+});

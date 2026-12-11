@@ -1,5 +1,5 @@
 import type { Palette, Recipe } from '../recipe.ts';
-import type { CompiledFile, CompiledPackage } from '../compile.ts';
+import type { CompiledFile, CompiledPackage, VariantValues } from '../compile.ts';
 
 /** DSH alias tokens this compiler knows how to fill, and where each value comes from. */
 const TOKEN_MAP: readonly [token: string, key: keyof Palette][] = [
@@ -19,16 +19,16 @@ const TOKEN_MAP: readonly [token: string, key: keyof Palette][] = [
   ['--dsw-specific-sidebar-fill', 'surface1'],
 ];
 
-/** Turn a recipe into the per-mode token map DSH's `overrideTokens` expects. */
-export function dshTokens(recipe: Recipe): Record<string, { light: string; dark: string }> {
-  const tokens: Record<string, { light: string; dark: string }> = {};
+/** Turn a Recipe into the per-Variant token map DSH's `overrideTokens` expects. */
+function dshTokens(recipe: Recipe): Record<string, VariantValues> {
+  const tokens: Record<string, VariantValues> = {};
   for (const [token, key] of TOKEN_MAP) {
     tokens[token] = { light: recipe.variants.light[key], dark: recipe.variants.dark[key] };
   }
   return tokens;
 }
 
-/** Compile a recipe into an installable DSH bundle: manifest, host entry, patch, client module. */
+/** Compile a Recipe into an installable DSH bundle: manifest, host entry, patch, client module. */
 export function compileDsh(recipe: Recipe): CompiledPackage {
   const name = `harness-theme-${recipe.id}`;
   const tokens = dshTokens(recipe);

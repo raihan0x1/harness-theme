@@ -2,13 +2,13 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { compile } from '../src/compile.ts';
-import { themes } from '../themes/index.ts';
+import { recipes } from '../recipes/index.ts';
 
 const root = new URL('../dist/dsh/', import.meta.url).pathname;
 
 await rm(root, { recursive: true, force: true });
 
-for (const recipe of themes) {
+for (const recipe of recipes) {
   const pkg = compile(recipe, 'dsh');
   const dir = join(root, recipe.id);
   await mkdir(dir, { recursive: true });
