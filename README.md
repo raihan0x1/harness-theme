@@ -11,7 +11,7 @@
   <a href="https://github.com/raihan0x1/harness-theme/commits/main"><img src="https://img.shields.io/github/last-commit/raihan0x1/harness-theme?style=flat-square&color=111111&label=last%20commit" alt="Last commit"></a>
 </p>
 <p align="center">
-  <strong>1 Recipe &middot; 2 harnesses &middot; 27 DSH tokens &middot; 0 app files patched</strong><br>
+  <strong>1 Recipe &middot; 2 harnesses &middot; 28 DSH tokens &middot; 0 app files patched</strong><br>
   <sub>Cat Notebook on DeepSeek Harness and Claude Desktop, from the same palette.</sub>
 </p>
 
@@ -65,7 +65,7 @@ recipes/cat-notebook.ts  ──compile(recipe, 'dsh')──▶  dist/dsh/cat-not
 | :--- | :--- |
 | [`src/recipe.ts`](src/recipe.ts) | The Recipe contract and its validator: every role, both Variants, hex only. |
 | [`src/compile.ts`](src/compile.ts) | `compile(recipe, harness)` — one seam, returns the Package plus the tokens it applied. |
-| [`src/harnesses/dsh.ts`](src/harnesses/dsh.ts) | Maps the palette onto 27 DSH tokens and emits `package.json`, `index.js`, `client.js`, `cordis.patch.yml`. |
+| [`src/harnesses/dsh.ts`](src/harnesses/dsh.ts) | Maps the palette onto 28 DSH tokens and emits `package.json`, `index.js`, `client.js`, `cordis.patch.yml`. |
 | [`recipes/`](recipes) | One file per Theme. Adding a theme is one recipe and one line in `recipes/index.ts`. |
 
 ---
@@ -104,6 +104,9 @@ recipes/cat-notebook.ts  ──compile(recipe, 'dsh')──▶  dist/dsh/cat-not
 | `--dsw-alias-card-fill` | `surface2` |
 | `--dsw-specific-sidebar-fill` | `surface1` |
 | `--dsw-specific-input-major` | `surface2` |
+| `--dsw-specific-sidebar-tint` | `tint` (optional) |
+
+A third optional role, `tint` (`#RRGGBBAA`), replaces the blue-leaning wash macOS lays over the sidebar so the column reads as paper instead of cool grey.
 
 Two tokens surprise people. `--dsw-alias-brand-primary` is DSH's monochrome brand **ink** — near-black in light, near-white in dark — so it takes `ink`, never the accent. The accent the interface actually paints lives on `state-business-primary`, `button-info-*` and `link`; and `--dsw-alias-label-tertiary` is the token DSH reaches for muted text, so `inkMuted` goes there.
 
