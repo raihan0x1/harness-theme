@@ -12,6 +12,7 @@ const TOKEN_MAP: readonly [token: string, key: keyof Palette][] = [
   ['--dsw-alias-brand-primary', 'accent'],
   ['--dsw-alias-label-primary', 'ink'],
   ['--dsw-alias-label-secondary', 'inkSecondary'],
+  ['--dsw-alias-label-tertiary', 'inkMuted'],
   ['--dsw-alias-state-error-primary', 'danger'],
   ['--dsw-alias-state-idle-primary', 'inkMuted'],
   ['--dsw-alias-state-success-primary', 'success'],
@@ -35,6 +36,7 @@ export function compileDsh(recipe: Recipe): CompiledPackage {
 
   const manifest = {
     name,
+    description: `${recipe.name} — a ${recipe.series} theme for DeepSeek Harness.`,
     version: '0.1.0',
     private: true,
     type: 'module',

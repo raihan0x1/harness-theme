@@ -22,7 +22,7 @@ pnpm build
 
 Then open **Plugins → Add plugin** and pick `dist/dsh/cat-notebook`. Start a new session to see it.
 
-The generated bundle overrides 13 `--dsw-alias-*` tokens plus `--dsw-specific-sidebar-fill` for both variants through `ctx.theme.overrideTokens`, so it follows whichever variant the app is in and restores the defaults when the plugin is removed.
+The generated bundle overrides the alias tokens it knows — backgrounds, borders, brand, labels, states — plus `--dsw-specific-sidebar-fill`, for both variants, through `ctx.theme.overrideTokens`, so it follows whichever variant the app is in and restores the defaults when the plugin is removed.
 
 ### Install on Claude Desktop / Claude Code
 
