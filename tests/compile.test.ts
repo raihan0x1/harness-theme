@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { compile } from '../src/compile.ts';
+import type { Recipe } from '../src/recipe.ts';
+
+const fixture: Recipe = {
+  id: 'demo',
+  name: 'Demo',
+  series: 'buku',
+  animal: 'cat',
+  variants: {
+    light: {
+      surface0: '#101010', surface1: '#111111', surface2: '#121212', surface3: '#131313',
+      ink: '#fafafa', inkSecondary: '#e0e0e0', inkMuted: '#b0b0b0',
+      accent: '#ff8800', danger: '#cc0000', success: '#008800', warning: '#cc8800',
+      border: '#dddddd', borderStrong: '#999999',
+    },
+    dark: {
+      surface0: '#202020', surface1: '#212121', surface2: '#222222', surface3: '#232323',
+      ink: '#111111', inkSecondary: '#333333', inkMuted: '#555555',
+      accent: '#ffaa33', danger: '#ee2222', success: '#22aa22', warning: '#eeaa22',
+      border: '#444444', borderStrong: '#666666',
+    },
+  },
+};
+
+test('maps recipe colours onto the DSH alias tokens, both modes', () => {
+  const pkg = compile(fixture, 'dsh');
+
+  assert.deepEqual(pkg.tokens['--dsw-alias-bg-base'], { light: '#101010', dark: '#202020' });
+  assert.deepEqual(pkg.tokens['--dsw-alias-brand-primary'], { light: '#ff8800', dark: '#ffaa33' });
+  assert.deepEqual(pkg.tokens['--dsw-specific-sidebar-fill'], { light: '#111111', dark: '#212121' });
+  assert.equal(Object.keys(pkg.tokens).length, 14);
+});
+
+test('emits an installable DSH bundle', () => {
+  const pkg = compile(fixture, 'dsh');
+  const paths = pkg.files.map(file => file.path).sort();
+
+  assert.deepEqual(paths, ['client.js', 'cordis.patch.yml', 'index.js', 'package.json']);
+
+  const manifest = JSON.parse(pkg.files.find(file => file.path === 'package.json')!.contents);
+  assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
+  assert.equal(manifest.dsh.client.platform, 'web');
+  assert.deepEqual(manifest.dsh.client.inject, ['@deepseek-ai/dsh-client-ui-theme']);
+
+  const client = pkg.files.find(file => file.path === 'client.js')!.contents;
+  assert.match(client, /overrideTokens/);
+  assert.match(client, /--dsw-alias-bg-base/);
+  assert.match(client, /#101010/);
+});
+
+test('refuses a harness it cannot compile for', () => {
+  assert.throws(() => compile(fixture, 'nope' as never), /unknown harness: nope/);
+});
+
+test('refuses a recipe with a missing palette value', () => {
+  const broken = structuredClone(fixture) as Recipe;
+  delete (broken.variants.light as Partial<typeof fixture.variants.light>).accent;
+  assert.throws(() => compile(broken, 'dsh'), /accent/);
+});
