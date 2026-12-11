@@ -1,12 +1,20 @@
 {
   "name": "harness-theme",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Original themes for AI coding harnesses, compiled from one recipe per theme.",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.18"
   },
+  "bin": {
+    "harness-theme": "./bin/harness-theme.ts"
+  },
+  "files": [
+    "bin",
+    "src",
+    "recipes"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.ts",
     "build": "node scripts/build.ts",
