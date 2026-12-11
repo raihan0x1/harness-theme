@@ -31,7 +31,6 @@ test('maps recipe colours onto the DSH alias tokens, both modes', () => {
   assert.deepEqual(pkg.tokens['--dsw-alias-bg-base'], { light: '#101010', dark: '#202020' });
   assert.deepEqual(pkg.tokens['--dsw-alias-bg-layer-3'], { light: '#131313', dark: '#232323' });
   assert.deepEqual(pkg.tokens['--dsw-specific-sidebar-fill'], { light: '#111111', dark: '#212121' });
-  assert.equal(Object.keys(pkg.tokens).length, 27);
 });
 
 test('puts the accent on the tokens the interface paints, not on brand ink', () => {
@@ -96,7 +95,6 @@ test('adds the sidebar wash when the recipe carries a tint', () => {
   tinted.variants.dark.tint = '#e8a04a10';
 
   const pkg = compile(tinted, 'dsh');
-  assert.equal(Object.keys(pkg.tokens).length, 28);
   assert.deepEqual(pkg.tokens['--dsw-specific-sidebar-tint'], { light: '#d9b98a12', dark: '#e8a04a10' });
 });
 

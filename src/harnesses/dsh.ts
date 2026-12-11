@@ -9,7 +9,7 @@ import type { CompiledFile, CompiledPackage, VariantValues } from '../compile.ts
  * links, the send button and business state is `state-business-primary` and
  * `button-info-*`, which take `accent`.
  */
-const TOKEN_MAP: readonly [token: string, key: ColorRole][] = [
+export const TOKEN_MAP: readonly [token: string, key: ColorRole][] = [
   ['--dsw-alias-bg-base', 'surface0'],
   ['--dsw-alias-bg-layer-1', 'surface1'],
   ['--dsw-alias-bg-layer-2', 'surface2'],
