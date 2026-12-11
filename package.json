@@ -1,0 +1,10 @@
+{
+  "name": "harness-theme",
+  "version": "0.0.0",
+  "description": "Original themes for AI coding harnesses, compiled from one recipe per theme.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
