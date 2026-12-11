@@ -19,7 +19,7 @@ A notebook-paper theme for the **Code** tab in the Claude Desktop app: sage pape
 In a Claude Code session:
 
 ```
-/plugin install cat-notebook --marketplace raihan0x1/cat-notebook
+/plugin install cat-notebook --marketplace raihan0x1/harness-theme
 ```
 
 Answer `y` to add the marketplace, then pick the scope (user).
@@ -27,10 +27,10 @@ Answer `y` to add the marketplace, then pick the scope (user).
 From the shell:
 
 ```bash
-claude plugin install cat-notebook --marketplace raihan0x1/cat-notebook
+claude plugin install cat-notebook --marketplace raihan0x1/harness-theme
 ```
 
-In the Desktop app: click **+** beside the prompt box, choose **Plugins**, **Add marketplace** with `raihan0x1/cat-notebook`, then **Add plugin**.
+In the Desktop app: click **+** beside the prompt box, choose **Plugins**, **Add marketplace** with `raihan0x1/harness-theme`, then **Add plugin**.
 
 Once installed, start a new session in the Code tab.
 
