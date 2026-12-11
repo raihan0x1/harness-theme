@@ -1,0 +1,5 @@
+{
+  "name": "harness-theme",
+  "owner": { "name": "raihan0x1" },
+  "plugins": [{ "name": "cat-notebook", "source": "./plugins/claude" }]
+}
