@@ -54,6 +54,17 @@ Open **Plugins → Add plugin**, pick `dist/dsh/cat-notebook`, then start a new 
 
 The plugin lives at `plugins/claude/` and calls `$.theme.set`; it paints the **Code** tab only. It is still hand-written rather than compiled from the Recipe — that port comes later.
 
+## CLI
+
+```bash
+npx harness-theme              # pick a theme and a harness
+npx harness-theme list
+npx harness-theme apply cat-notebook --harness dsh
+```
+
+`dsh` builds the bundle and prints the directory to pick in **Plugins → Add plugin**; `codex`
+prints both import strings; `claude` prints the marketplace command.
+
 ## How it works
 
 ```
