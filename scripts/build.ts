@@ -5,18 +5,20 @@ import { join } from 'node:path';
 import { compile } from '../src/compile.ts';
 import { recipes } from '../recipes/index.ts';
 
-const root = new URL('../dist/dsh/', import.meta.url).pathname;
+const root = new URL('../dist/', import.meta.url).pathname;
 
 await rm(root, { recursive: true, force: true });
 
 for (const recipe of recipes) {
-  const pkg = compile(recipe, 'dsh');
-  const dir = join(root, recipe.id);
+ for (const harness of ['dsh', 'codex'] as const) {
+  const pkg = compile(recipe, harness);
+  const dir = join(root, harness, recipe.id);
   await mkdir(dir, { recursive: true });
   for (const file of pkg.files) {
     const path = join(dir, file.path);
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, file.contents);
   }
-  console.log(`dsh  ${recipe.id}  -> dist/dsh/${recipe.id}  (${pkg.files.length} files)`);
+  console.log(`${harness}  ${recipe.id}  -> dist/${harness}/${recipe.id}  (${pkg.files.length} files)`);
+ }
 }

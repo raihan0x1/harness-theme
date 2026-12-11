@@ -1,46 +1,24 @@
 import type { EngineInterface, Register, ThemeMessageRule, ThemeSetArgs, ThemeSound, ThemeStyle } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
+import { palette } from './palette.js'
 
-// Ardia-like notebook paper by day, lamp-lit charcoal by night.
+// Paper by day, lamp-lit charcoal by night: the anchors are compiled from
+// recipes/cat-notebook.ts, so this plugin and the DSH bundle share one palette.
 const { theme, problems } = makeColors({
-  label: 'Cat Notebook',
+  label: palette.label,
   // Stronger borders and focus rings, so cards such as notices stand off the paper.
   contrast: 'more',
-  roles: { accent: '#e0892a', danger: '#c0392b', success: '#4f8a3c', warning: '#c98a14', pro: '#5b6fb3' },
-  light: {
-    gray: {
-      anchors: {
-        'surface-0': '#e6e9d6',
-        'surface-1': '#f2f3e8',
-        'surface-2': '#f8f9f1',
-        'surface-3': '#f8f9f1',
-        'text-primary': '#1c1c1a',
-        'text-secondary': '#45443e',
-        'text-muted': '#5f5f56',
-      },
-    },
-  },
-  dark: {
-    gray: {
-      anchors: {
-        'surface-0': '#171a1f',
-        'surface-1': '#1e2228',
-        'surface-2': '#252a31',
-        'surface-3': '#2b3038',
-        'text-primary': '#f1efe6',
-        'text-secondary': '#c9c6ba',
-        'text-muted': '#9c998e',
-      },
-    },
-  },
+  roles: palette.roles,
+  light: { gray: { anchors: palette.light } },
+  dark: { gray: { anchors: palette.dark } },
 })
 
 // Your bubble: an ink card by day, a cream card by night. Claude's: a paper card.
 // These match the bubble drawings below, which take palette names that follow the mode.
 // makeColors fills both modes, since both are given above.
-Object.assign(theme.inputs.light!, { 'bg-user-message': '#1c1c1a', 'text-user-message': '#f3efe2' })
-Object.assign(theme.inputs.dark!, { 'bg-user-message': '#f1efe6', 'text-user-message': '#1c1c1a' })
+Object.assign(theme.inputs.light!, { 'bg-user-message': palette.light['text-primary'], 'text-user-message': '#f3efe2' })
+Object.assign(theme.inputs.dark!, { 'bg-user-message': palette.dark['text-primary'], 'text-user-message': palette.light['text-primary'] })
 
 // A paw print: one pad and four toes, about 15 points across, at (x, y).
 const toe = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`

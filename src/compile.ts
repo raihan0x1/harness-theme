@@ -1,8 +1,9 @@
 import { assertRecipe, type Recipe } from './recipe.ts';
+import { compileCodex } from './harnesses/codex.ts';
 import { compileDsh } from './harnesses/dsh.ts';
 
 /** Harnesses this compiler can emit a Package for. */
-export type HarnessId = 'dsh';
+export type HarnessId = 'dsh' | 'codex';
 
 export interface CompiledFile {
   path: string;
@@ -26,5 +27,6 @@ export interface CompiledPackage {
 export function compile(recipe: Recipe, harness: HarnessId): CompiledPackage {
   assertRecipe(recipe);
   if (harness === 'dsh') return compileDsh(recipe);
+  if (harness === 'codex') return compileCodex(recipe);
   throw new Error(`unknown harness: ${harness}`);
 }

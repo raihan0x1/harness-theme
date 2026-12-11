@@ -31,9 +31,9 @@ Most themes are one app, one fork, one dead branch when the app updates. Here a 
 | Harness | Port | Installs as | From the Recipe |
 | :--- | :--- | :--- | :--- |
 | **DeepSeek Harness** | `dist/dsh/cat-notebook` | bundle — **Plugins → Add plugin** | yes |
-| **Claude Desktop / Claude Code** | [`plugins/claude`](plugins/claude) | plugin — marketplace `raihan0x1/harness-theme` | not yet, hand-written |
+| **Claude Desktop / Claude Code** | [`plugins/claude`](plugins/claude) | plugin — marketplace `raihan0x1/harness-theme` | palette only; artwork hand-written |
 | **Antigravity** | — | planned: experimental patcher | — |
-| **Codex** | — | planned | — |
+| **Codex** | `dist/codex/cat-notebook` | import string, Settings → Appearance | yes |
 
 ## Quick Start
 
@@ -65,7 +65,9 @@ recipes/cat-notebook.ts  ──compile(recipe, 'dsh')──▶  dist/dsh/cat-not
 | :--- | :--- |
 | [`src/recipe.ts`](src/recipe.ts) | The Recipe contract and its validator: every role, both Variants, hex only. |
 | [`src/compile.ts`](src/compile.ts) | `compile(recipe, harness)` — one seam, returns the Package plus the tokens it applied. |
-| [`src/harnesses/dsh.ts`](src/harnesses/dsh.ts) | Maps the palette onto 28 DSH tokens and emits `package.json`, `index.js`, `client.js`, `cordis.patch.yml`. |
+| [`src/harnesses/dsh.ts`](src/harnesses/dsh.ts) | Maps the palette onto 28 DSH tokens and emits `package.json`, `index.js`, `client.js`, `cordis.patch.yml`, `locale/en.json`, `docs/DETAIL.md`, `icon.svg`. |
+| [`src/harnesses/codex.ts`](src/harnesses/codex.ts) | Emits two `codex-theme-v1:` import strings, one per Variant. |
+| [`src/harnesses/claude.ts`](src/harnesses/claude.ts) | Emits the anchor module the hand-written Claude plugin imports (`pnpm sync:claude`). |
 | [`recipes/`](recipes) | One file per Theme. Adding a theme is one recipe and one line in `recipes/index.ts`. |
 
 ---
