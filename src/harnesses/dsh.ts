@@ -1,4 +1,4 @@
-import type { Palette, Recipe } from '../recipe.ts';
+import type { ColorRole, Recipe } from '../recipe.ts';
 import type { CompiledFile, CompiledPackage, VariantValues } from '../compile.ts';
 
 /**
@@ -9,7 +9,7 @@ import type { CompiledFile, CompiledPackage, VariantValues } from '../compile.ts
  * links, the send button and business state is `state-business-primary` and
  * `button-info-*`, which take `accent`.
  */
-const TOKEN_MAP: readonly [token: string, key: keyof Palette][] = [
+const TOKEN_MAP: readonly [token: string, key: ColorRole][] = [
   ['--dsw-alias-bg-base', 'surface0'],
   ['--dsw-alias-bg-layer-1', 'surface1'],
   ['--dsw-alias-bg-layer-2', 'surface2'],
@@ -44,6 +44,13 @@ function dshTokens(recipe: Recipe): Record<string, VariantValues> {
   const tokens: Record<string, VariantValues> = {};
   for (const [token, key] of TOKEN_MAP) {
     tokens[token] = { light: recipe.variants.light[key], dark: recipe.variants.dark[key] };
+  }
+  // macOS paints a blue-leaning color-mix over the sidebar; the Recipe's own wash
+  // replaces it so the column reads as paper rather than cool grey.
+  const lightTint = recipe.variants.light.tint;
+  const darkTint = recipe.variants.dark.tint;
+  if (lightTint !== undefined && darkTint !== undefined) {
+    tokens['--dsw-specific-sidebar-tint'] = { light: lightTint, dark: darkTint };
   }
   return tokens;
 }

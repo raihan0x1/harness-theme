@@ -27,6 +27,7 @@ export const catNotebook: Recipe = {
       warning: '#b97f10',
       border: '#c8ccb6',
       borderStrong: '#aeb39c',
+      tint: '#d9b98a12',
     },
     dark: {
       surface0: '#191813',
@@ -42,6 +43,7 @@ export const catNotebook: Recipe = {
       warning: '#c98a14',
       border: '#3d3930',
       borderStrong: '#524d43',
+      tint: '#e8a04a10',
     },
   },
 };

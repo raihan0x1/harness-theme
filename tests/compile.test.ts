@@ -84,3 +84,24 @@ test('refuses a palette value that is not hex', () => {
   broken.variants.light.accent = 'orange';
   assert.throws(() => compile(broken, 'dsh'), /variants\.light\.accent/);
 });
+
+test('adds the sidebar wash when the recipe carries a tint', () => {
+  const tinted = structuredClone(fixture) as Recipe;
+  tinted.variants.light.tint = '#d9b98a12';
+  tinted.variants.dark.tint = '#e8a04a10';
+
+  const pkg = compile(tinted, 'dsh');
+  assert.equal(Object.keys(pkg.tokens).length, 28);
+  assert.deepEqual(pkg.tokens['--dsw-specific-sidebar-tint'], { light: '#d9b98a12', dark: '#e8a04a10' });
+});
+
+test('refuses a tint that is not hex with alpha, and one set in only one variant', () => {
+  const bad = structuredClone(fixture) as Recipe;
+  bad.variants.light.tint = '#d9b98a';
+  bad.variants.dark.tint = '#e8a04a10';
+  assert.throws(() => compile(bad, 'dsh'), /variants\.light\.tint/);
+
+  const uneven = structuredClone(fixture) as Recipe;
+  uneven.variants.light.tint = '#d9b98a12';
+  assert.throws(() => compile(uneven, 'dsh'), /both variants/);
+});
