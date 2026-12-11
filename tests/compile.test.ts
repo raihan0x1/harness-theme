@@ -29,9 +29,27 @@ test('maps recipe colours onto the DSH alias tokens, both modes', () => {
   const pkg = compile(fixture, 'dsh');
 
   assert.deepEqual(pkg.tokens['--dsw-alias-bg-base'], { light: '#101010', dark: '#202020' });
-  assert.deepEqual(pkg.tokens['--dsw-alias-brand-primary'], { light: '#ff8800', dark: '#ffaa33' });
+  assert.deepEqual(pkg.tokens['--dsw-alias-bg-layer-3'], { light: '#131313', dark: '#232323' });
   assert.deepEqual(pkg.tokens['--dsw-specific-sidebar-fill'], { light: '#111111', dark: '#212121' });
-  assert.equal(Object.keys(pkg.tokens).length, 15);
+  assert.equal(Object.keys(pkg.tokens).length, 27);
+});
+
+test('puts the accent on the tokens the interface paints, not on brand ink', () => {
+  const pkg = compile(fixture, 'dsh');
+
+  // brand-primary is DSH's monochrome brand ink: light near-black, dark near-white.
+  assert.deepEqual(pkg.tokens['--dsw-alias-brand-primary'], { light: '#fafafa', dark: '#111111' });
+  // The visible accent lives here.
+  assert.deepEqual(pkg.tokens['--dsw-alias-state-business-primary'], { light: '#ff8800', dark: '#ffaa33' });
+  assert.deepEqual(pkg.tokens['--dsw-alias-button-info-fill'], { light: '#ff8800', dark: '#ffaa33' });
+  assert.deepEqual(pkg.tokens['--dsw-alias-link'], { light: '#ff8800', dark: '#ffaa33' });
+});
+
+test('paints the composer and code surfaces from the card role', () => {
+  const pkg = compile(fixture, 'dsh');
+
+  assert.deepEqual(pkg.tokens['--dsw-specific-input-major'], { light: '#121212', dark: '#222222' });
+  assert.deepEqual(pkg.tokens['--dsw-alias-markdown-code-block'], { light: '#121212', dark: '#222222' });
 });
 
 test('emits an installable DSH bundle', () => {

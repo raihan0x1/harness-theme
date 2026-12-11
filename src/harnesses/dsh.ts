@@ -1,23 +1,42 @@
 import type { Palette, Recipe } from '../recipe.ts';
 import type { CompiledFile, CompiledPackage, VariantValues } from '../compile.ts';
 
-/** DSH alias tokens this compiler knows how to fill, and where each value comes from. */
+/**
+ * DSH alias tokens this compiler fills, and the palette role behind each.
+ *
+ * `brand-primary` is DSH's monochrome brand ink (near-black in light, near-white
+ * in dark), so it takes `ink`; the accent that the interface actually shows on
+ * links, the send button and business state is `state-business-primary` and
+ * `button-info-*`, which take `accent`.
+ */
 const TOKEN_MAP: readonly [token: string, key: keyof Palette][] = [
   ['--dsw-alias-bg-base', 'surface0'],
   ['--dsw-alias-bg-layer-1', 'surface1'],
   ['--dsw-alias-bg-layer-2', 'surface2'],
+  ['--dsw-alias-bg-layer-3', 'surface3'],
   ['--dsw-alias-bg-overlay', 'surface3'],
   ['--dsw-alias-border-l1', 'border'],
   ['--dsw-alias-border-l2', 'borderStrong'],
-  ['--dsw-alias-brand-primary', 'accent'],
+  ['--dsw-alias-border-l3', 'borderStrong'],
+  ['--dsw-alias-brand-primary', 'ink'],
+  ['--dsw-alias-brand-primary-new-colorprimary-new-color', 'accent'],
   ['--dsw-alias-label-primary', 'ink'],
   ['--dsw-alias-label-secondary', 'inkSecondary'],
   ['--dsw-alias-label-tertiary', 'inkMuted'],
+  ['--dsw-alias-label-caption', 'inkMuted'],
   ['--dsw-alias-state-error-primary', 'danger'],
   ['--dsw-alias-state-idle-primary', 'inkMuted'],
   ['--dsw-alias-state-success-primary', 'success'],
   ['--dsw-alias-state-warn-primary', 'warning'],
+  ['--dsw-alias-state-business-primary', 'accent'],
+  ['--dsw-alias-button-info-fill', 'accent'],
+  ['--dsw-alias-button-info-hover', 'accent'],
+  ['--dsw-alias-link', 'accent'],
+  ['--dsw-alias-markdown-code-block', 'surface2'],
+  ['--dsw-alias-markdown-inline-code', 'surface2'],
+  ['--dsw-alias-card-fill', 'surface2'],
   ['--dsw-specific-sidebar-fill', 'surface1'],
+  ['--dsw-specific-input-major', 'surface2'],
 ];
 
 /** Turn a Recipe into the per-Variant token map DSH's `overrideTokens` expects. */

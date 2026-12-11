@@ -11,7 +11,7 @@
   <a href="https://github.com/raihan0x1/harness-theme/commits/main"><img src="https://img.shields.io/github/last-commit/raihan0x1/harness-theme?style=flat-square&color=111111&label=last%20commit" alt="Last commit"></a>
 </p>
 <p align="center">
-  <strong>1 Recipe &middot; 2 harnesses &middot; 15 DSH tokens &middot; 0 app files patched</strong><br>
+  <strong>1 Recipe &middot; 2 harnesses &middot; 27 DSH tokens &middot; 0 app files patched</strong><br>
   <sub>Cat Notebook on DeepSeek Harness and Claude Desktop, from the same palette.</sub>
 </p>
 
@@ -65,7 +65,7 @@ recipes/cat-notebook.ts  ──compile(recipe, 'dsh')──▶  dist/dsh/cat-not
 | :--- | :--- |
 | [`src/recipe.ts`](src/recipe.ts) | The Recipe contract and its validator: every role, both Variants, hex only. |
 | [`src/compile.ts`](src/compile.ts) | `compile(recipe, harness)` — one seam, returns the Package plus the tokens it applied. |
-| [`src/harnesses/dsh.ts`](src/harnesses/dsh.ts) | Maps the palette onto 15 DSH tokens and emits `package.json`, `index.js`, `client.js`, `cordis.patch.yml`. |
+| [`src/harnesses/dsh.ts`](src/harnesses/dsh.ts) | Maps the palette onto 27 DSH tokens and emits `package.json`, `index.js`, `client.js`, `cordis.patch.yml`. |
 | [`recipes/`](recipes) | One file per Theme. Adding a theme is one recipe and one line in `recipes/index.ts`. |
 
 ---
@@ -80,20 +80,32 @@ recipes/cat-notebook.ts  ──compile(recipe, 'dsh')──▶  dist/dsh/cat-not
 | `--dsw-alias-bg-base` | `surface0` |
 | `--dsw-alias-bg-layer-1` | `surface1` |
 | `--dsw-alias-bg-layer-2` | `surface2` |
+| `--dsw-alias-bg-layer-3` | `surface3` |
 | `--dsw-alias-bg-overlay` | `surface3` |
 | `--dsw-alias-border-l1` | `border` |
 | `--dsw-alias-border-l2` | `borderStrong` |
-| `--dsw-alias-brand-primary` | `accent` |
+| `--dsw-alias-border-l3` | `borderStrong` |
+| `--dsw-alias-brand-primary` | `ink` |
+| `--dsw-alias-brand-primary-new-colorprimary-new-color` | `accent` |
 | `--dsw-alias-label-primary` | `ink` |
 | `--dsw-alias-label-secondary` | `inkSecondary` |
 | `--dsw-alias-label-tertiary` | `inkMuted` |
+| `--dsw-alias-label-caption` | `inkMuted` |
 | `--dsw-alias-state-error-primary` | `danger` |
 | `--dsw-alias-state-idle-primary` | `inkMuted` |
 | `--dsw-alias-state-success-primary` | `success` |
 | `--dsw-alias-state-warn-primary` | `warning` |
+| `--dsw-alias-state-business-primary` | `accent` |
+| `--dsw-alias-button-info-fill` | `accent` |
+| `--dsw-alias-button-info-hover` | `accent` |
+| `--dsw-alias-link` | `accent` |
+| `--dsw-alias-markdown-code-block` | `surface2` |
+| `--dsw-alias-markdown-inline-code` | `surface2` |
+| `--dsw-alias-card-fill` | `surface2` |
 | `--dsw-specific-sidebar-fill` | `surface1` |
+| `--dsw-specific-input-major` | `surface2` |
 
-`--dsw-alias-label-tertiary` is the token DSH actually reaches for muted text; mapping `inkMuted` anywhere else leaves secondary labels in the default bluish palette.
+Two tokens surprise people. `--dsw-alias-brand-primary` is DSH's monochrome brand **ink** — near-black in light, near-white in dark — so it takes `ink`, never the accent. The accent the interface actually paints lives on `state-business-primary`, `button-info-*` and `link`; and `--dsw-alias-label-tertiary` is the token DSH reaches for muted text, so `inkMuted` goes there.
 
 </details>
 

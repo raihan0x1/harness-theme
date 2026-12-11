@@ -2,8 +2,9 @@ import type { Recipe } from '../src/recipe.ts';
 
 /**
  * Cat Notebook: sage notebook paper and black ink by day, lamp-lit charcoal by night.
- * Ported from the Indonesian "Buku Kucing" Claude Desktop theme; borders are the
- * ink-at-10%/20% ring flattened onto each paper, since DSH takes solid values.
+ * Ported from the Indonesian "Buku Kucing" Claude Desktop theme, then re-tuned for
+ * DSH's surface stack: the canvas is deeper than the cards, so panes and bubbles
+ * read as paper laid on paper instead of one flat plane.
  */
 export const catNotebook: Recipe = {
   id: 'cat-notebook',
@@ -13,34 +14,34 @@ export const catNotebook: Recipe = {
   motifs: ['paper', 'stabilo', 'cat'],
   variants: {
     light: {
-      surface0: '#e6e9d6',
-      surface1: '#f2f3e8',
-      surface2: '#f8f9f1',
-      surface3: '#f8f9f1',
-      ink: '#1c1c1a',
+      surface0: '#e3e6d2',
+      surface1: '#eef0e3',
+      surface2: '#f9faf2',
+      surface3: '#fdfef9',
+      ink: '#1b1b18',
       inkSecondary: '#45443e',
-      inkMuted: '#5f5f56',
-      accent: '#e0892a',
-      danger: '#c0392b',
-      success: '#4f8a3c',
-      warning: '#c98a14',
-      border: '#d2d5c3',
-      borderStrong: '#bec0b0',
+      inkMuted: '#63635a',
+      accent: '#d97f1f',
+      danger: '#b83a2c',
+      success: '#4a8038',
+      warning: '#b97f10',
+      border: '#ccd0bb',
+      borderStrong: '#b0b5a0',
     },
     dark: {
-      surface0: '#171a1f',
-      surface1: '#1e2228',
-      surface2: '#252a31',
-      surface3: '#2b3038',
-      ink: '#f1efe6',
-      inkSecondary: '#c9c6ba',
-      inkMuted: '#9c998e',
-      accent: '#e0892a',
+      surface0: '#1b1a17',
+      surface1: '#23221e',
+      surface2: '#2b2924',
+      surface3: '#33302a',
+      ink: '#f2efe4',
+      inkSecondary: '#cbc7b8',
+      inkMuted: '#9c978a',
+      accent: '#eda13f',
       danger: '#c0392b',
       success: '#4f8a3c',
       warning: '#c98a14',
-      border: '#313437',
-      borderStrong: '#47494b',
+      border: '#3a372f',
+      borderStrong: '#4d4840',
     },
   },
 };

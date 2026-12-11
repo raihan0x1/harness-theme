@@ -4,60 +4,60 @@
 
   <!-- Light -->
   <g>
-    <rect x="40" y="44" width="400" height="320" rx="16" fill="#e6e9d6" stroke="#d2d5c3"/>
-    <path d="M56 44h78v320H56a16 16 0 0 1-16-16V60a16 16 0 0 1 16-16Z" fill="#f2f3e8"/>
-    <rect x="62" y="66" width="52" height="8" rx="4" fill="#1c1c1a" opacity=".75"/>
-    <rect x="62" y="86" width="66" height="6" rx="3" fill="#5f5f56" opacity=".45"/>
-    <rect x="62" y="100" width="58" height="6" rx="3" fill="#5f5f56" opacity=".45"/>
-    <circle cx="70" cy="132" r="5" fill="#e0892a"/>
+    <rect x="40" y="44" width="400" height="320" rx="16" fill="#e3e6d2" stroke="#ccd0bb"/>
+    <path d="M56 44h78v320H56a16 16 0 0 1-16-16V60a16 16 0 0 1 16-16Z" fill="#eef0e3"/>
+    <rect x="62" y="66" width="52" height="8" rx="4" fill="#1b1b18" opacity=".75"/>
+    <rect x="62" y="86" width="66" height="6" rx="3" fill="#63635a" opacity=".45"/>
+    <rect x="62" y="100" width="58" height="6" rx="3" fill="#63635a" opacity=".45"/>
+    <circle cx="70" cy="132" r="5" fill="#d97f1f"/>
 
-    <rect x="158" y="66" width="238" height="14" rx="7" fill="#1c1c1a" opacity=".85"/>
-    <rect x="158" y="98" width="222" height="60" rx="12" fill="#f8f9f1" stroke="#d2d5c3"/>
+    <rect x="158" y="66" width="238" height="14" rx="7" fill="#1b1b18" opacity=".85"/>
+    <rect x="158" y="98" width="222" height="60" rx="12" fill="#f9faf2" stroke="#ccd0bb"/>
     <rect x="172" y="114" width="150" height="6" rx="3" fill="#45443e" opacity=".5"/>
     <rect x="172" y="128" width="176" height="6" rx="3" fill="#45443e" opacity=".35"/>
     <rect x="172" y="142" width="96" height="6" rx="3" fill="#45443e" opacity=".35"/>
 
-    <rect x="196" y="176" width="200" height="52" rx="12" fill="#1c1c1a"/>
+    <rect x="196" y="176" width="200" height="52" rx="12" fill="#1b1b18"/>
     <rect x="210" y="190" width="140" height="6" rx="3" fill="#f1efe6" opacity=".7"/>
     <rect x="210" y="204" width="110" height="6" rx="3" fill="#f1efe6" opacity=".45"/>
 
-    <rect x="158" y="246" width="222" height="52" rx="12" fill="#f8f9f1" stroke="#d2d5c3"/>
+    <rect x="158" y="246" width="222" height="52" rx="12" fill="#f9faf2" stroke="#ccd0bb"/>
     <rect x="172" y="262" width="160" height="6" rx="3" fill="#45443e" opacity=".45"/>
     <rect x="172" y="276" width="120" height="6" rx="3" fill="#45443e" opacity=".3"/>
 
-    <rect x="158" y="318" width="238" height="32" rx="10" fill="#f2f3e8" stroke="#bec0b0"/>
-    <circle cx="378" cy="334" r="9" fill="#e0892a"/>
+    <rect x="158" y="318" width="238" height="32" rx="10" fill="#eef0e3" stroke="#b0b5a0"/>
+    <circle cx="378" cy="334" r="9" fill="#d97f1f"/>
 
-    <text x="40" y="24" font-family="Helvetica" font-size="12" font-weight="500" fill="#5f5f56">Light · paper #e6e9d6 · ink #1c1c1a · stabilo #e0892a</text>
+    <text x="40" y="24" font-family="Helvetica" font-size="12" font-weight="500" fill="#63635a">Light · paper #e3e6d2 · ink #1b1b18 · stabilo #d97f1f</text>
   </g>
 
   <!-- Dark -->
   <g>
-    <rect x="460" y="44" width="400" height="320" rx="36" fill="#171a1f" stroke="#313437"/>
-    <path d="M476 44h78v320h-78a16 16 0 0 1-16-16V60a16 16 0 0 1 16-16Z" fill="#1e2228"/>
-    <rect x="482" y="66" width="52" height="8" rx="24" fill="#f1efe6" opacity=".85"/>
-    <rect x="482" y="86" width="66" height="6" rx="23" fill="#9c998e" opacity=".6"/>
-    <rect x="482" y="100" width="58" height="6" rx="23" fill="#9c998e" opacity=".6"/>
-    <circle cx="490" cy="132" r="5" fill="#e0892a"/>
+    <rect x="460" y="44" width="400" height="320" rx="36" fill="#1b1a17" stroke="#3a372f"/>
+    <path d="M476 44h78v320h-78a16 16 0 0 1-16-16V60a16 16 0 0 1 16-16Z" fill="#23221e"/>
+    <rect x="482" y="66" width="52" height="8" rx="24" fill="#f2efe4" opacity=".85"/>
+    <rect x="482" y="86" width="66" height="6" rx="23" fill="#9c978a" opacity=".6"/>
+    <rect x="482" y="100" width="58" height="6" rx="23" fill="#9c978a" opacity=".6"/>
+    <circle cx="490" cy="132" r="5" fill="#eda13f"/>
 
-    <rect x="578" y="66" width="238" height="14" rx="27" fill="#f1efe6" opacity=".9"/>
-    <rect x="578" y="98" width="222" height="60" rx="32" fill="#252a31" stroke="#47494b"/>
-    <rect x="592" y="114" width="150" height="6" rx="23" fill="#c9c6ba" opacity=".6"/>
-    <rect x="592" y="128" width="176" height="6" rx="23" fill="#c9c6ba" opacity=".45"/>
-    <rect x="592" y="142" width="96" height="6" rx="23" fill="#c9c6ba" opacity=".45"/>
+    <rect x="578" y="66" width="238" height="14" rx="27" fill="#f2efe4" opacity=".9"/>
+    <rect x="578" y="98" width="222" height="60" rx="32" fill="#2b2924" stroke="#4d4840"/>
+    <rect x="592" y="114" width="150" height="6" rx="23" fill="#cbc7b8" opacity=".6"/>
+    <rect x="592" y="128" width="176" height="6" rx="23" fill="#cbc7b8" opacity=".45"/>
+    <rect x="592" y="142" width="96" height="6" rx="23" fill="#cbc7b8" opacity=".45"/>
 
-    <rect x="616" y="176" width="200" height="52" rx="32" fill="#f1efe6"/>
+    <rect x="616" y="176" width="200" height="52" rx="32" fill="#f2efe4"/>
     <rect x="630" y="190" width="140" height="6" rx="23" fill="#1c1c1a" opacity=".7"/>
     <rect x="630" y="204" width="110" height="6" rx="23" fill="#1c1c1a" opacity=".45"/>
 
-    <rect x="578" y="246" width="222" height="52" rx="32" fill="#252a31" stroke="#47494b"/>
-    <rect x="592" y="262" width="160" height="6" rx="23" fill="#c9c6ba" opacity=".55"/>
-    <rect x="592" y="276" width="120" height="6" rx="23" fill="#c9c6ba" opacity=".4"/>
+    <rect x="578" y="246" width="222" height="52" rx="32" fill="#2b2924" stroke="#4d4840"/>
+    <rect x="592" y="262" width="160" height="6" rx="23" fill="#cbc7b8" opacity=".55"/>
+    <rect x="592" y="276" width="120" height="6" rx="23" fill="#cbc7b8" opacity=".4"/>
 
-    <rect x="578" y="318" width="238" height="32" rx="30" fill="#1e2228" stroke="#47494b"/>
-    <circle cx="798" cy="334" r="9" fill="#e0892a"/>
+    <rect x="578" y="318" width="238" height="32" rx="30" fill="#23221e" stroke="#4d4840"/>
+    <circle cx="798" cy="334" r="9" fill="#eda13f"/>
 
-    <text x="460" y="24" font-family="Helvetica" font-size="12" font-weight="500" fill="#9c998e">Dark · charcoal #171a1f · ink #f1efe6 · same stabilo</text>
+    <text x="460" y="24" font-family="Helvetica" font-size="12" font-weight="500" fill="#9c978a">Dark · charcoal #1b1a17 · ink #f2efe4 · same stabilo</text>
   </g>
 
   <text x="40" y="396" font-family="Helvetica" font-size="12" fill="#5f5f56">Same Recipe, two Variants — the same palette the Claude Desktop plugin ships.</text>
