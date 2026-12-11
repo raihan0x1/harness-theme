@@ -56,9 +56,14 @@ test('emits an installable DSH bundle', () => {
   const pkg = compile(fixture, 'dsh');
   const paths = pkg.files.map(file => file.path).sort();
 
-  assert.deepEqual(paths, ['client.js', 'cordis.patch.yml', 'index.js', 'package.json']);
+  assert.deepEqual(paths, ['client.js', 'cordis.patch.yml', 'docs/DETAIL.md', 'icon.svg', 'index.js', 'locale/en.json', 'package.json']);
 
   const manifest = JSON.parse(pkg.files.find(file => file.path === 'package.json')!.contents);
+  const locale = JSON.parse(pkg.files.find(file => file.path === 'locale/en.json')!.contents);
+  assert.equal(locale.meta.title, 'Demo');
+  assert.equal(locale.meta.detail, 'docs/DETAIL.md');
+  assert.ok(manifest.files.includes('icon.svg'));
+  assert.match(pkg.files.find(file => file.path === 'icon.svg')!.contents, /#101010/);
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
   assert.equal(manifest.dsh.client.platform, 'web');
   assert.deepEqual(manifest.dsh.client.inject, ['@deepseek-ai/dsh-client-ui-theme']);

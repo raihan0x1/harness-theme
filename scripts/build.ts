@@ -1,4 +1,5 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { join } from 'node:path';
 
 import { compile } from '../src/compile.ts';
@@ -13,7 +14,9 @@ for (const recipe of recipes) {
   const dir = join(root, recipe.id);
   await mkdir(dir, { recursive: true });
   for (const file of pkg.files) {
-    await writeFile(join(dir, file.path), file.contents);
+    const path = join(dir, file.path);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, file.contents);
   }
   console.log(`dsh  ${recipe.id}  -> dist/dsh/${recipe.id}  (${pkg.files.length} files)`);
 }
