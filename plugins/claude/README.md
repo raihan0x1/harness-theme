@@ -1,18 +1,23 @@
-# Cat Notebook 🐾
+# Living-scene themes for Claude Code
 
-A notebook-paper theme for the **Code** tab in the Claude Desktop app: sage paper, black ink, an orange highlighter accent, and four original chibi cats living at the edge of the screen.
+Five themes for the **Code** tab in the Claude Desktop app, each in light and dark. The plugin is called `cat-notebook` after the first of them.
+
+| `/look` | Theme | When Claude finishes | When Claude asks | On an error |
+| :--- | :--- | :--- | :--- | :--- |
+| `hamster` (default) | Liang Hamster | The hamster jumps and tosses seeds | It raises a paw | The lamps go out |
+| `atap` | Atap Kampung | Fireworks | The cat turns to you | Rain, and an umbrella |
+| `koi` | Kolam Koi | The lotus blooms | The cat turns to you | The fish fade and leaves fall |
+| `garis` | Satu Garis | The line draws a heart | It draws a question mark | It tangles |
+| `cat` | Cat Notebook | Every cat hops | An arrow points at the question | Mochi shakes |
 
 ## What's inside
 
-- **Colours**: sage paper in light mode, warm charcoal in dark, crisp cards and borders.
-- **Chat bubbles**: your messages are ink cards, Claude's replies are paper cards, both with an orange paw print.
-- **Four cats** on the right: Abu asleep, Belang peeking over a pencil, Oren pacing, Mochi blinking. There's a ball of yarn on the left.
-- **The cats react** while Claude works, runs a tool, finishes, asks a question, or errors.
-- **Night mode** (21:00 to 06:00): the moon appears and the cats sleep.
-- **Highlighter glow** that follows the cursor. Click the paper to make a cat hop.
-- **Quiet sound**: a chime when Claude finishes, and a "mrrp" on click. Toggle it with the speaker button in the session title.
+- **A scene that follows the work.** It also changes while Claude works and while a tool runs. Click the bare backdrop and the hero hops.
+- **Chat bubbles** to match. In `hamster`, yours has a bite out of it.
+- **Quiet sound**: a chime when Claude finishes and a chirp on click. Toggle it with the speaker button in the session title.
 - **Tool output** that is JSON is tidied into a code block.
-- **`/cat` command**: `normal`, `night`, `still`, or `hidden`.
+- **`/cat`** sets Cat Notebook's scene: `normal`, `night`, `still`, or `hidden`. Its cats sleep from 21:00 to 06:00.
+- **Reduced motion** holds every scene still.
 
 ## Install
 

@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">harness-theme</h1>
 <p align="center">
-  <em>One notebook-paper recipe, compiled into a theme for every AI coding harness that can render it.</em>
+  <em>One recipe per theme, compiled for every AI coding harness that can render it.</em>
 </p>
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license"></a>
@@ -11,8 +11,8 @@
   <a href="https://github.com/raihan0x1/harness-theme/commits/main"><img src="https://img.shields.io/github/last-commit/raihan0x1/harness-theme?style=flat-square&color=111111&label=last%20commit" alt="Last commit"></a>
 </p>
 <p align="center">
-  <strong>1 Recipe &middot; 2 harnesses &middot; 28 DSH tokens &middot; 0 app files patched</strong><br>
-  <sub>Cat Notebook on DeepSeek Harness and Claude Desktop, from the same palette.</sub>
+  <strong>5 Recipes &middot; 3 harnesses &middot; 28 DSH tokens &middot; 0 app files patched</strong><br>
+  <sub>Liang Hamster, Atap Kampung, Kolam Koi, Satu Garis, and Cat Notebook.</sub>
 </p>
 
 ---
@@ -26,14 +26,26 @@ Most themes are one app, one fork, one dead branch when the app updates. Here a 
 - **Honest about limits.** DSH cannot set fonts, so the Recipe does not pretend to; Antigravity's desktop app has no theming surface, so it is a quarantined experimental patcher, not a port ([ADR-0002](docs/adr/0002-antigravity-experimental-patcher.md)).
 - **Notebook paper first.** Cat Notebook is sage paper, black ink, an orange stabilo accent, and four chibi cats — ported from the original Claude Desktop theme.
 
+## Themes
+
+| Theme | `/look` name in Claude | What it is |
+| :--- | :--- | :--- |
+| **Liang Hamster** | `hamster` | A hamster burrow under sunflowers. |
+| **Atap Kampung** | `atap` | Village rooftops, laundry, a kite, two cats. |
+| **Kolam Koi** | `koi` | A koi pond seen from above. |
+| **Satu Garis** | `garis` | A cat and its yarn in one pen line. |
+| **Cat Notebook** | `cat` | Sage notebook paper with four chibi cats. |
+
+In Claude Desktop each scene acts out what Claude is doing: working, running a tool, finishing, asking, or failing. The other harnesses take the palette only.
+
 ## Ports
 
 | Harness | Port | Installs as | From the Recipe |
 | :--- | :--- | :--- | :--- |
-| **DeepSeek Harness** | `dist/dsh/cat-notebook` | bundle — **Plugins → Add plugin** | yes |
+| **DeepSeek Harness** | `dist/dsh/<theme>` | bundle — **Plugins → Add plugin** | yes |
 | **Claude Desktop / Claude Code** | [`plugins/claude`](plugins/claude) | plugin — marketplace `raihan0x1/harness-theme` | palette only; artwork hand-written |
 | **Antigravity** | — | planned: experimental patcher | — |
-| **Codex** | `dist/codex/cat-notebook` | import string, Settings → Appearance | yes |
+| **Codex** | `dist/codex/<theme>` | import string, Settings → Appearance | yes |
 
 ## Quick Start
 
@@ -44,7 +56,7 @@ pnpm install
 pnpm build
 ```
 
-Open **Plugins → Add plugin**, pick `dist/dsh/cat-notebook`, then start a new session. The bundle overrides the alias tokens it knows — backgrounds, borders, brand, labels, states — plus `--dsw-specific-sidebar-fill`, for both Variants.
+Open **Plugins → Add plugin**, pick a folder in `dist/dsh/`, then start a new session. The bundle overrides the alias tokens it knows — backgrounds, borders, brand, labels, states — plus `--dsw-specific-sidebar-fill`, for both Variants.
 
 ### Claude Desktop / Claude Code
 
@@ -52,7 +64,7 @@ Open **Plugins → Add plugin**, pick `dist/dsh/cat-notebook`, then start a new 
 /plugin install cat-notebook --marketplace raihan0x1/harness-theme
 ```
 
-The plugin lives at `plugins/claude/` and calls `$.theme.set`; it paints the **Code** tab only. It is still hand-written rather than compiled from the Recipe — that port comes later.
+The plugin keeps its first name, `cat-notebook`, and carries every theme. It starts on Liang Hamster; `/look atap` switches. It paints the **Code** tab only. Colours come from the Recipes; the scenes are drawn by hand in `plugins/claude/hooks/scenes/`.
 
 ## CLI
 
@@ -79,7 +91,7 @@ recipes/cat-notebook.ts  ──compile(recipe, 'dsh')──▶  dist/dsh/cat-not
 | [`src/harnesses/dsh.ts`](src/harnesses/dsh.ts) | Maps the palette onto 28 DSH tokens and emits `package.json`, `index.js`, `client.js`, `cordis.patch.yml`, `locale/en.json`, `docs/DETAIL.md`, `icon.svg`. |
 | [`src/harnesses/codex.ts`](src/harnesses/codex.ts) | Emits two `codex-theme-v1:` import strings, one per Variant. |
 | [`src/harnesses/claude.ts`](src/harnesses/claude.ts) | Emits the anchor module the hand-written Claude plugin imports (`pnpm sync:claude`). |
-| [`recipes/`](recipes) | One file per Theme. Adding a theme is one recipe and one line in `recipes/index.ts`. |
+| [`recipes/`](recipes) | One file per Theme. Adding a theme is one recipe and one line in `recipes/index.ts`; its Claude scene is one file and one entry in `looks.ts`. |
 
 ---
 
@@ -150,7 +162,6 @@ pnpm build        # writes dist/dsh/<theme>/
 <summary><strong>Roadmap</strong> — what is deliberately not here yet</summary>
 
 - `locale/en.json` and a detail document so the DSH plugin lists with a real title and description instead of the package name.
-- Compile the Claude plugin from the Recipe instead of keeping it hand-written.
 - The Antigravity patcher: compile CSS and motif, patch with a verified backup, refuse when the asar integrity fuse is on.
 - Codex: a `codex-theme-v1` import string from the same palette.
 
