@@ -17,7 +17,7 @@ The source definition of one **Theme** — semantic tokens, typography, and moti
 _Avoid_: config, theme file, spec.
 
 **Series**:
-The skeleton every **Theme** in the family repeats — notebook paper, ink, one accent, one animal — so a theme is recognisable before its name is read.
+The skeleton its **Themes** share, so a theme is recognisable before its name is read. *Notebook* is paper, ink, one accent, one animal; *living-scene* is a place whose animals act out what the **Harness** is doing.
 _Avoid_: collection, family, set.
 
 **Port**:

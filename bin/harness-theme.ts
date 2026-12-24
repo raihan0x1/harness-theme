@@ -14,6 +14,15 @@ const TARGETS: { id: Target; label: string }[] = [
   { id: 'claude', label: 'Claude Desktop / Claude Code' },
 ];
 
+/** The name the Claude plugin's `/look` command takes for each Recipe. */
+const CLAUDE_LOOKS: Record<string, string> = {
+  'liang-hamster': 'hamster',
+  'atap-kampung': 'atap',
+  'kolam-koi': 'koi',
+  'satu-garis': 'garis',
+  'cat-notebook': 'cat',
+};
+
 const root = new URL('..', import.meta.url).pathname;
 
 async function write(theme: string, harness: HarnessId) {
@@ -35,7 +44,8 @@ function print(theme: string, target: Target) {
 
   if (target === 'claude') {
     console.log(`${recipe.name} goes through the Claude plugin marketplace:\n`);
-    console.log(`  /plugin install cat-notebook --marketplace raihan0x1/harness-theme\n`);
+    console.log(`  /plugin install cat-notebook --marketplace raihan0x1/harness-theme`);
+    console.log(`  /look ${CLAUDE_LOOKS[recipe.id] ?? ''}\n`);
     return;
   }
 

@@ -15,10 +15,12 @@ export interface Palette {
   borderStrong: string;
   /** Optional translucent wash for the sidebar's macOS tint, as #RRGGBBAA. */
   tint?: string;
+  /** Optional colour for a harness's subscription badge and code literals. */
+  pro?: string;
 }
 
-/** A palette role that paints a token; `tint` is a wash, not a role. */
-export type ColorRole = Exclude<keyof Palette, 'tint'>;
+/** A palette role every Recipe carries; `tint` and `pro` are optional extras. */
+export type ColorRole = Exclude<keyof Palette, 'tint' | 'pro'>;
 
 /** The source definition of one Theme: colours, identity, and optional typography. */
 export interface Recipe {
@@ -59,6 +61,9 @@ export function assertRecipe(recipe: Recipe): void {
       if (typeof value !== 'string' || !HEX.test(value)) {
         throw new Error(`recipe ${recipe.id} has an invalid variants.${variant}.${key}: ${String(value)}`);
       }
+    }
+    if (palette.pro !== undefined && !HEX.test(palette.pro)) {
+      throw new Error(`recipe ${recipe.id} has an invalid variants.${variant}.pro: ${String(palette.pro)}`);
     }
     if (palette.tint !== undefined && !HEX_WITH_ALPHA.test(palette.tint)) {
       throw new Error(`recipe ${recipe.id} has an invalid variants.${variant}.tint: ${String(palette.tint)}`);
