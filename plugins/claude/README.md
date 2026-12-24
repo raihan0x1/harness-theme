@@ -2,6 +2,14 @@
 
 Five themes for the **Code** tab in the Claude Desktop app, each in light and dark. The plugin is called `cat-notebook` after the first of them.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/raihan0x1/harness-theme/main/docs/hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/raihan0x1/harness-theme/main/docs/hero-light.png">
+    <img src="https://raw.githubusercontent.com/raihan0x1/harness-theme/main/docs/hero-light.png" width="880" alt="Liang Hamster in a Claude Code window">
+  </picture>
+</p>
+
 | `/look` | Theme | When Claude finishes | When Claude asks | On an error |
 | :--- | :--- | :--- | :--- | :--- |
 | `hamster` (default) | Liang Hamster | The hamster jumps and tosses seeds | It raises a paw | The lamps go out |
